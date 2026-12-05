@@ -111,6 +111,11 @@ Two checks keep it honest:
   changed must also bump its `VERSION`. README and example edits do not count:
   they do not change what a consumer gets from a pinned tag.
 
+Renovate's provider bumps do this themselves: `renovate.json` runs
+`scripts/renovate-post-upgrade.sh` as a `postUpgradeTasks` step, which
+regenerates the README docs and bumps `VERSION` by a minor. Hand-set it in the
+PR if a provider major is breaking for consumers.
+
 To release: bump the file in the same pull request as the change, and say in
 the commit message what moved. `make release-check` shows which versions are
 already tagged.
